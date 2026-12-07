@@ -7,7 +7,7 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            margin: 1in;
+            margin: clamp(16px, 5vw, 1in);
             line-height: 1.6;
         }
         h1 {
@@ -36,6 +36,9 @@
             height: auto;
             margin-top: 10px;
         }
+        .nioz-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; align-items: start; }
+        .nioz-figures figure { margin: 0; }
+        .nioz-figures figcaption { font-size: 13px; color: #555; }
     </style>
 </head>
 <body>
@@ -43,9 +46,24 @@
     <h2 style="text-align: center;">Jieran Li</h2>
     <p style="text-align: center;">Date: <script>document.write(new Date().toLocaleDateString());</script></p>
     
+    <div class="section" id="nioz-surfco2">
+        <h2>Ocean Carbon Sensor Validation and Scientific Data Analysis — NIOZ (AW104 SurfCO₂)</h2>
+        <p><strong>MSc guided research (30 ECTS) | NIOZ &amp; Utrecht University | 2026</strong></p>
+        <ul>
+            <li>I participated in a research expedition aboard RV Anna Weber-van Bosse, from Reykjavík to Genoa (3–17 June 2026), testing autonomous ocean carbon measurement systems along a transect of more than 6,000 km. My work combined shipboard seawater sampling, laboratory measurements and scientific data analysis.</li>
+            <li>I developed Python workflows for processing high-frequency sensor records, including time-series alignment, calibration using certified reference gases, outlier detection, valve-switching filters and quality-control flags. The SEAPOT record contained more than 223,000 observations.</li>
+            <li>I evaluated SEAPOT and ICOS-GO CO₂ systems, HydroFIA total alkalinity and AquapHOx optical pH measurements against laboratory measurements and estimates. I used PyCO2SYS and Calkulate for carbonate chemistry and compared observations with historical SOCAT and GLODAP datasets.</li>
+        </ul>
+        <div class="nioz-figures">
+            <figure><img src="nioz_cruise_route.png" alt="AW104 cruise route and sampling stations" class="portfolio-image"><figcaption>AW104 cruise track and sampling stations (report Figure 1).</figcaption></figure>
+            <figure><img src="nioz_pco2_comparison.png" alt="Scatter plots comparing autonomous and laboratory-derived seawater carbon dioxide measurements" class="portfolio-image"><figcaption>Sensor intercomparison and laboratory-derived pCO₂ (Figure 11a–b).</figcaption></figure>
+        </div>
+        <figure style="margin: 10px 0;"><img src="nioz_pco2_timeseries.png" alt="Seawater carbon dioxide time series and deviations relative to ICOS-GO" class="portfolio-image"><figcaption style="font-size:13px;color:#555;">Seawater pCO₂ time series, historical context and measurement differences (Figure 10).</figcaption></figure>
+    </div>
+
     <div class="section">
         <h2>Numerical Modeling for Electric Current Detection in Pipeline Leakage</h2>
-        <img src="sewage_pipeline_idea.png" alt="Sewage Pipeline Idea" class="portfolio-image">
+        <img src="sewage_pipeline_idea.webp" alt="Sewage Pipeline Idea" class="portfolio-image">
         <ul>
             <li>I developed a model to simulate electric current and potential distribution in terrain affected by underground pipeline leakage. This project relies on the finite difference method, using a coefficient matrix (conductivity at each location), boundary conditions (where voltage is induced and where conductivity is absent at the pipe surface), and a linear solver to simulate current and potential distribution.</li>
             <li>The model helps maintenance technicians better understand the effects of leakage.</li>
@@ -54,7 +72,7 @@
     
     <div class="section">
         <h2>Geo-referencing and Mapping Project</h2>
-        <img src="antennna.png" alt="Antenna for Data Collection" class="portfolio-image">
+        <img src="antennna.webp" alt="Antenna for Data Collection" class="portfolio-image">
         <ul>
             <li>Alongside my team, I participated in a project contributing to the geodetic datum EPSG in Limburg. We built an antenna to collect satellite and airborne data, serving as a georeference station for coordinate system updates.</li>
             <li>My role involved laser scanning, photogrammetry to generate 3D models of terrain, calculating blockage angles from surrounding trees, and providing maintenance recommendations.</li>
@@ -75,7 +93,7 @@
     
     <div class="section">
         <h2>Numerical Modeling for Cleaning Fractures Underground</h2>
-        <img src="fracture_clean.png" alt="Underground Fracture Cleaning" class="portfolio-image">
+        <img src="fracture_clean.webp" alt="Underground Fracture Cleaning" class="portfolio-image">
         <ul>
             <li>This university project focused on cleaning fracture segmentations in underground environments. I worked on geometric computation, determining if segment intersections are unique.</li>
             <li>Since computing distances between tens of thousands of nodes can be slow, I used parallel computing to speed up the process and tested the code on DelftBLUE, a supercomputer. Another teammate explored meshing techniques to optimize calculations.</li>
@@ -84,7 +102,7 @@
     
     <div class="section">
         <h2>Image Processing for Microscopic Sandstone Data</h2>
-        <img src="thesis_screenshot.png" alt="Microscopic Image of Sandstone" class="portfolio-image">
+        <img src="thesis_screenshot.webp" alt="Microscopic Image of Sandstone" class="portfolio-image">
         <video class="portfolio-video" controls>
             <source src="fossilviewer.mov" type="video/mp4">
             Your browser does not support the video tag.
